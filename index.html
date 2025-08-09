@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>Secret BoxUtility</title>
+        <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@100..900&display=swap" rel="stylesheet">
+        <style>
+            body {
+                font-family: 'League Spartan', sans-serif;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                height: 100vh;
+                background-color: #f8f3eb;
+                margin: 0;
+            }
+
+            .container {
+                border: 20px solid #a56a34;
+                display: flex;
+                flex-direction: column;
+                padding: 30px;
+                background-color: white;
+                box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+                gap: 20px;
+                width: 500px;
+                position: relative;
+            }
+
+            h1 {
+                font-size: 32px;
+                color: #000;
+                text-align: center;
+                margin: 0 0 20px;
+            }
+
+            label {
+                font-size: 24px;
+                color: #000;
+                font-weight: bold;
+                display: block;
+                margin-bottom: 5px;
+            }
+
+            input[type="text"], textarea {
+                padding: 8px;
+                font-size: 16px;
+                border: 2px solid #a56a34;
+                border-radius: 4px;
+                box-sizing: border-box;
+                width: 100%;
+            }
+
+            textarea {
+                height: 76px;
+                resize: none;
+                margin-top: 10px;
+            }
+
+            .directory-container {
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .directory-input-wrapper {
+                display: flex;
+                align-items: center;
+                gap: 20px;
+            }
+
+            #directoryPath {
+                flex-grow: 1;
+                margin-left: 0;
+            }
+
+            .change-button {
+                background-color: #d8a36d;
+                border: none;
+                padding: 10px 20px;
+                color: #fff;
+                cursor: pointer;
+                border-radius: 4px;
+                font-weight: bold;
+            }
+
+            .change-button:hover {
+                background-color: #c4905f;
+            }
+
+            .scan-type-container{
+                display: flex;
+                min-width: 100%;
+            }
+
+            .box-info {
+                display: flex;
+                gap: 20px;
+            }
+
+            .box-info-item {
+                display: flex;
+                flex-direction: column;
+                flex: 1;
+            }
+
+            .box-info-item input[type="text"] {
+                flex-grow: 1;
+                margin-left: 0;
+            }
+             .checkbox-container {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                margin-bottom: 10px;
+            }
+
+            .scan-type-container{
+                display: flex;
+                width: 100%;
+            }
+
+            .checkbox-container input[type="checkbox"] {
+                appearance: none;
+                width: 29px;
+                height: 29px;
+                border: 2px solid #a56a34;
+                border-radius: 4px;
+                cursor: pointer;
+                position: relative;
+                background-color: white;
+            }
+
+            .checkbox-container input[type="checkbox"]:checked {
+                background-color: #ffffff;
+            }
+
+            .checkbox-container input[type="checkbox"]:checked::after {
+                content: '✔';
+                position: absolute;
+                top: -6px;
+                left: 4px;
+                font-size: 30px;
+                color: rgb(9, 193, 31);
+                rotate: -10deg;
+            }
+
+            .checkbox-container label {
+                font-size: 18px;
+                color: #000;
+                font-weight: normal;
+            }
+
+
+            .radio-container {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+            }
+
+            .radio-box{
+                display: flex;
+                width: 100%;
+                gap: 40px;
+            }
+
+            .radio-container input[type="radio"] {
+                appearance: none;
+                width: 29px;
+                height: 29px;
+                border: 2px solid #a56a34;
+                border-radius: 4px;
+                cursor: pointer;
+                position: relative;
+                background-color: white;
+            }
+
+            .radio-container input[type="radio"]:checked {
+                background-color: #ffffff;
+            }
+
+            .radio-container input[type="radio"]:checked::after {
+                content: '✔';
+                position: absolute;
+                top: -6px;
+                left: 4px;
+                font-size: 30px;
+                color: rgb(9, 193, 31);
+                rotate: -10deg;
+            }
+
+            .radio-container label {
+                font-size: 18px;
+                color: #000;
+                font-weight: normal;
+            }
+
+            button.start-button {
+                background-color: #d8a36d;
+                border: none;
+                padding: 15px 0;
+                width: 100%;
+                font-size: 20px;
+                color: #000;
+                cursor: pointer;
+                border-radius: 4px;
+                font-weight: bold;
+                margin-top: 20px;
+            }
+
+            button.start-button:hover {
+                background-color: #c4905f;
+            }
+
+            .error-message {
+                color: red;
+                font-size: 14px;
+                display: none;
+                position: absolute;
+                position: absolute;
+                bottom: 90px;
+                left: 100px;
+            }
+            .label-box{
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+            }
+            .box-mask {
+                display: flex;
+                gap: 20px;
+                width: 100%;
+            }
+
+            .box-info-item {
+                display: flex;
+                flex-direction: column;
+                flex: 1;
+            }
+
+            #caseMask {
+                flex: 0 0 40%;
+            }
+
+            #confMask {
+                flex: 0 0 60%;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            <h1>BoxUtility 3.0</h1>
+            <div class="directory-container">
+                <label for="directoryPath">Directory Path:</label>
+                <div class="directory-input-wrapper">
+                    <input type="text" id="directoryPath" value="/Users/yanaburdakova/Desktop/01" disabled>
+                    <button class="change-button" id="changeDirectoryButton">Edit</button>
+                </div>
+            </div>
+            <div class="scan-type-container">
+                <div class="radio-box">
+                    <div class="radio-container">
+                        <input type="radio" id="doubleScanning" name="scanType" value="double" checked disabled/>
+                        <label for="doubleScanning">Double Scanning</label>
+                    </div>
+                    <div class="radio-container">
+                        <input type="radio" id="singleScanning" name="scanType" value="single" disabled/>
+                        <label for="singleScanning">Single Scanning</label>
+                    </div>
+                </div>
+                <button class="change-button" id="changeScanTypeButton">Edit</button>
+            </div>
+            <div class="box-info">
+                <div class="box-info-item">
+                    <label>Box number:</label>
+                    <input type="text" id="boxNumber" placeholder="Enter formatted box number">
+                </div>
+                <div class="box-info-item">
+                    <label>Operator initials:</label>
+                    <div class="directory-input-wrapper">
+                        <input type="text" id="operatorInitials" placeholder="ex: AA" disabled>
+                        <button class="change-button" id="changeInitialsButton">Edit</button>
+                    </div>
+                </div>
+            </div>
+            <div>
+                <div class="label-box">
+                    <label>Folders numbers:</label>
+                    <div class="checkbox-container">
+                        <input type="checkbox" id="addConfidentialFolders" value="addConfidential" />
+                        <label for="addConfidentialFolders">Add confidential folders</label>
+                    </div>
+                </div>
+                <textarea id="additionalNumbers" placeholder="Enter digit numbers, separated by commas"></textarea>
+            </div>
+            <div class="box-mask">
+                <div class="box-info-item" id="caseMask">
+                    <label>Case Name Mask:</label>
+                    <input type="text" id="caseNameMask" value="N" disabled>
+                </div>
+                <div class="box-info-item" id="confMask">
+                    <label>Confidentials Mask:</label>
+                    <div class="directory-input-wrapper">
+                        <input type="text" id="confidentialsMask" value="N-C" disabled>
+                        <button class="change-button" id="changeMaskButton">Edit</button>
+                    </div>
+                </div>
+            </div>
+            <span class="error-message" id="error-message">Fields "Box number" and "Folders numbers" cannot be empty.</span>
+            <button class="start-button" id="startButton">START</button>
+        </div>
+
+<script>
+    const { ipcRenderer } = require('electron');
+
+    // Функция для сохранения данных в electron-store
+    function saveToStore(key, value) {
+        ipcRenderer.send('save-to-store', { key, value });
+    }
+
+    ipcRenderer.on('load-settings', (event, data) => {
+        console.log('Received settings from main process:', data);
+
+        document.getElementById('directoryPath').value = data.currentDirectory || '';
+        document.getElementById('caseNameMask').value = data.caseMask || 'N';
+        document.getElementById('confidentialsMask').value = data.confidentialMask || 'N-C';
+        document.getElementById('operatorInitials').value = data.operatorInitials || '';
+        if (data.scanType) {
+            document.querySelector(`input[name="scanType"][value="${data.scanType}"]`).checked = true;
+        }
+    });
+
+    document.getElementById('directoryPath').addEventListener('input', (event) => {
+        const newDirectory = event.target.value;
+        saveToStore('currentDirectory', newDirectory);
+    });
+
+    document.getElementById('caseNameMask').addEventListener('input', (event) => {
+        const newCaseMask = event.target.value;
+        saveToStore('caseMask', newCaseMask);
+    });
+
+    document.getElementById('confidentialsMask').addEventListener('input', (event) => {
+        const newConfidentialMask = event.target.value;
+        saveToStore('confidentialsMask', newConfidentialMask);
+    });
+
+    document.getElementById('operatorInitials').addEventListener('input', (event) => {
+        const newInitials = event.target.value;
+        saveToStore('operatorInitials', newInitials);
+    });
+
+    document.getElementsByName('scanType').forEach(radio => {
+        radio.addEventListener('change', (event) => {
+            const newScanType = event.target.value;
+            saveToStore('scanType', newScanType);
+        });
+    });
+
+    let currentDirectory = document.getElementById('directoryPath').value;
+    const changeDirectoryButton = document.getElementById('changeDirectoryButton');
+    const directoryInput = document.getElementById('directoryPath');
+    let isEditingDirectory = false;
+
+    changeDirectoryButton.addEventListener('click', () => {
+        if (isEditingDirectory) {
+            currentDirectory = directoryInput.value.trim();
+            directoryInput.disabled = true;
+            changeDirectoryButton.textContent = 'Edit';
+            isEditingDirectory = false;
+            saveToStore('currentDirectory', currentDirectory);
+        } else {
+            directoryInput.disabled = false;
+            directoryInput.focus();
+            changeDirectoryButton.textContent = 'Save';
+            isEditingDirectory = true;
+        }
+    });
+
+    const changeScanTypeButton = document.getElementById('changeScanTypeButton');
+    const scanTypeRadios = document.getElementsByName('scanType');
+    let isEditingScanType = false;
+
+    changeScanTypeButton.addEventListener('click', () => {
+        if (isEditingScanType) {
+            const selectedScanType = [...scanTypeRadios].find(radio => radio.checked).value;
+            console.log("Selected scan type: ", selectedScanType);
+            scanTypeRadios.forEach(radio => radio.disabled = true);
+            changeScanTypeButton.textContent = 'Edit';
+            isEditingScanType = false;
+            saveToStore('scanType', selectedScanType);
+        } else {
+            scanTypeRadios.forEach(radio => radio.disabled = false);
+            changeScanTypeButton.textContent = 'Save';
+            isEditingScanType = true;
+        }
+    });
+
+    const changeInitialsButton = document.getElementById('changeInitialsButton');
+    const operatorInitialsInput = document.getElementById('operatorInitials');
+    let isEditingInitials = false;
+
+    changeInitialsButton.addEventListener('click', () => {
+        if (isEditingInitials) {
+            const newInitials = operatorInitialsInput.value.trim();
+            console.log("New operator initials: ", newInitials);
+
+            operatorInitialsInput.disabled = true;
+            changeInitialsButton.textContent = 'Edit';
+            isEditingInitials = false;
+            saveToStore('operatorInitials', newInitials);
+        } else {
+            operatorInitialsInput.disabled = false;
+            operatorInitialsInput.focus();
+            changeInitialsButton.textContent = 'Save';
+            isEditingInitials = true;
+        }
+    });
+
+    const changeMaskButton = document.getElementById('changeMaskButton');
+    const caseNameMaskInput = document.getElementById('caseNameMask');
+    const confidentialsMaskInput = document.getElementById('confidentialsMask');
+    let isEditingMask = false;
+
+    changeMaskButton.addEventListener('click', () => {
+        if (isEditingMask) {
+            const newCaseNameMask = caseNameMaskInput.value.trim();
+            const newConfidentialsMask = confidentialsMaskInput.value.trim();
+            console.log("New Case Name Mask: ", newCaseNameMask);
+            console.log("New Confidentials Mask: ", newConfidentialsMask);
+
+            caseNameMaskInput.disabled = true;
+            confidentialsMaskInput.disabled = true;
+            changeMaskButton.textContent = 'Edit';
+            isEditingMask = false;
+            saveToStore('caseMask', newCaseNameMask);
+            saveToStore('confidentialsMask', newConfidentialsMask);
+        } else {
+            caseNameMaskInput.disabled = false;
+            confidentialsMaskInput.disabled = false;
+            caseNameMaskInput.focus();
+            changeMaskButton.textContent = 'Save';
+            isEditingMask = true;
+        }
+    });
+
+    document.getElementById('startButton').addEventListener('click', () => {
+        const mainNumber = document.getElementById('boxNumber').value.trim();
+        const additionalNumbers = document.getElementById('additionalNumbers').value.trim();
+        const addSubFolder = document.getElementById('addConfidentialFolders').checked;
+        const operatorInitials = document.getElementById('operatorInitials').value.trim();
+        const caseNameMask = document.getElementById('caseNameMask').value.trim();
+        const confidentialsMask = document.getElementById('confidentialsMask').value.trim();
+        const scanType = document.querySelector('input[name="scanType"]:checked')?.value;
+        const errorMessage = document.getElementById('error-message');
+
+        if (!mainNumber || !additionalNumbers) {
+            errorMessage.style.display = 'block';
+            return;
+        }
+
+        errorMessage.style.display = 'none';
+
+        ipcRenderer.send('create-folders', {
+            mainNumber,
+            additionalNumbers,
+            addSubFolder,
+            operatorInitials,
+            caseNameMask,
+            confidentialsMask,
+            scanType,
+            currentDirectory
+        });
+    });
+</script>
+
+    </body>
+</html>

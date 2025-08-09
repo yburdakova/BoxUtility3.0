@@ -1,0 +1,40 @@
+{
+  "name": "boxutility",
+  "version": "1.0.0",
+  "main": "main.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "electron . --no-sandbox",
+    "build": "electron-builder"
+  },
+  "author": "CCS",
+  "license": "ISC",
+  "description": "A utility for creating directories for file scanning",
+  "build": {
+    "appId": "com.ccs.boxutility",
+    "productName": "BoxUtility",
+    "directories": {
+      "buildResources": "build"
+    },
+    "win": {
+      "target": [
+        "portable"
+      ],
+      "icon": "assets/box_utility_logo.ico"
+    },
+    "mac": {
+      "icon": "assets/box_utility_logo.icns"
+    },
+    "linux": {
+      "icon": "assets/box_utility_logo.png"
+    }
+  },
+  "devDependencies": {
+    "electron": "^37.2.6",
+    "electron-builder": "^25.0.5"
+  },
+  "dependencies": {
+    "electron-store": "^10.1.0"
+  },
+  "type": "module"
+}

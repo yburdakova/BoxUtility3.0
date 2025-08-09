@@ -1,0 +1,49 @@
+# Node.js dependencies
+node_modules/
+
+# Build output
+dist/
+out/
+
+# macOS
+.DS_Store
+
+# Windows
+Thumbs.db
+
+# Log files
+*.log
+
+# IDE or editor specific
+.idea/
+.vscode/
+
+# Build files
+*.sublime-workspace
+*.sublime-project
+
+# Electron specific
+*.asar
+*.asar.unpacked
+
+# Ignore coverage folder
+coverage/
+
+# Ignore environment files
+.env
+
+# Ignoring app packaging related files
+*.apk
+*.dmg
+*.exe
+*.deb
+*.tar.gz
+
+# Electron settings
+package-lock.json
+yarn.lock
+
+# Temporary files
+*.tmp
+*.swp
+*.bak
